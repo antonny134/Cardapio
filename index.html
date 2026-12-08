@@ -2119,7 +2119,9 @@
         classeCartao,
         imagemPadrao,
       ) {
-        fetch(url)
+        const urlAtualizada = new URL(url);
+        urlAtualizada.searchParams.set("_refresh", Date.now().toString());
+        fetch(urlAtualizada, { cache: "no-store" })
           .then((resposta) => {
             if (!resposta.ok) {
               throw new Error(`A API respondeu com status ${resposta.status}.`);
